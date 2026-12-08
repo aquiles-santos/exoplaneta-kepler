@@ -1,0 +1,35 @@
+# Ferramentas operacionais locais: nunca versionar
+.cursor/
+.analysis/
+
+# Material da disciplina (direitos de terceiros)
+material/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Notebook
+.ipynb_checkpoints/
+
+# Banco local
+*.db
+*.sqlite3
+
+# Ambiente
+.env
+.env.*
+!.env.example
+
+# SO e editores
+.DS_Store
+Thumbs.db
+*:Zone.Identifier
+*.log
