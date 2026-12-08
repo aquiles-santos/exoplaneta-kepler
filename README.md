@@ -12,3 +12,7 @@ MVP da pós-graduação em Engenharia de Software: um modelo de classificação 
 | Aplicação full stack | Não iniciada |
 | Teste automatizado do modelo (PyTest) | Não iniciado |
 | Vídeo de apresentação | Não iniciado |
+
+## Documentação
+
+- Histórico de mudanças: [`CHANGELOG.md`](CHANGELOG.md)
