@@ -10,7 +10,7 @@ O produto classifica um sinal de trânsito do Kepler como planeta confirmado ou 
 | --- | --- |
 | Notebook Colab | Relatório em [`notebook/kepler-exoplanet.ipynb`](notebook/kepler-exoplanet.ipynb), da carga à exportação do modelo |
 | Aplicação full stack | API local em execução. A tela ainda não foi publicada |
-| Teste automatizado do modelo (PyTest) | Não iniciado |
+| Teste automatizado do modelo (PyTest) | Gate em [`backend/tests/model`](backend/tests/model), executado pelo `make check` |
 | Vídeo de apresentação | Não iniciado |
 
 ## Verificação
@@ -25,6 +25,8 @@ make check
 ```
 
 `make check` roda o ruff, o PyTest, o bandit e o pip-audit. O workflow de CI executa a mesma sequência.
+
+O PyTest inclui o gate em `backend/tests/model`. Ele carrega o pipeline exportado pelo mesmo verificador da API, mede o golden dataset e falha se o F1 macro ficar abaixo de 0,884 ou se o F1 da classe confirmada ficar abaixo de 0,863. `make model-gate` imprime o valor medido e o mínimo. A falha deixa o `make check` e o workflow vermelhos.
 
 ## API
 
