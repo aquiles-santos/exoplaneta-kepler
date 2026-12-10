@@ -8,6 +8,8 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ### Adicionado
 
+- Cópia de 09/12/2026 da tabela cumulativa de Kepler Objects of Interest.
+- Notebook com carga por URL, análise exploratória, holdout estratificado e baseline dos quatro algoritmos.
 - Estrutura de pastas do notebook, dos dados, do back-end e do front-end.
 - Dependências com versão fixada e o comando `make check` (ruff, PyTest, bandit e pip-audit).
 - Workflow de integração contínua com a mesma sequência do `make check`.
