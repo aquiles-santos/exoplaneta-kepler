@@ -8,6 +8,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ### Adicionado
 
+- Gate PyTest do modelo no golden dataset. O F1 macro mínimo é 0,884 e o F1 da classe confirmada mínimo é 0,863. A falha entra no `make check` e no workflow.
 - API Flask com carga verificada do modelo, predição, histórico em SQLite, erros padronizados e log por requisição.
 - Busca de hiperparâmetros dos quatro algoritmos, comparação, escolha do modelo e leitura única do conjunto de teste.
 - Pipeline exportado, manifesto com SHA-256, ficha do modelo e golden dataset do holdout.
