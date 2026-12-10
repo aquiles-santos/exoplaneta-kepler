@@ -9,7 +9,7 @@ O produto classifica um sinal de trânsito do Kepler como planeta confirmado ou 
 | Entregável | Status |
 | --- | --- |
 | Notebook Colab | Relatório em [`notebook/kepler-exoplanet.ipynb`](notebook/kepler-exoplanet.ipynb), da carga à exportação do modelo |
-| Aplicação full stack | API local em execução. A tela ainda não foi publicada |
+| Aplicação full stack | Formulário e API locais. A tela abre em `http://127.0.0.1:5000` |
 | Teste automatizado do modelo (PyTest) | Gate em [`backend/tests/model`](backend/tests/model), executado pelo `make check` |
 | Vídeo de apresentação | Não iniciado |
 
@@ -36,7 +36,7 @@ Na raiz do repositório, com o ambiente acima ativo:
 python -m backend.app
 ```
 
-O processo escuta em `http://127.0.0.1:5000`. A documentação interativa fica em `http://127.0.0.1:5000/openapi`. `POST /predict` classifica as onze medidas. `GET /predictions` lista o histórico da mais recente para a mais antiga. `GET /health` informa se o modelo carregou.
+O processo escuta em `http://127.0.0.1:5000`. Abra esse endereço no navegador para o formulário de triagem. A documentação interativa fica em `http://127.0.0.1:5000/openapi`. `POST /predict` classifica as onze medidas. `GET /predictions` lista o histórico da mais recente para a mais antiga. `GET /health` informa se o modelo carregou.
 
 Se o SHA-256 do arquivo não for o do manifesto, ou se a versão instalada do scikit-learn não for a 1.6.1, o processo encerra sem atender requisição.
 
@@ -49,7 +49,7 @@ Se o SHA-256 do arquivo não for o do manifesto, ou se a versão instalada do sc
 | `DATABASE_URL` | `sqlite:///backend/predictions.db` |
 | `CORS_ORIGINS` | `http://127.0.0.1:5000` |
 
-O arquivo do histórico fica de fora do git. A tela que consome a API ainda não faz parte desta entrega.
+O arquivo do histórico fica de fora do git. O formulário sai do mesmo processo, na origem configurada em `CORS_ORIGINS`.
 
 ## Notebook
 

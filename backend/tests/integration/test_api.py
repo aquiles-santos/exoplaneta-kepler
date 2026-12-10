@@ -229,6 +229,20 @@ def test_openapi_lists_the_three_routes(client):
     assert "200" in predict["responses"]
 
 
+def test_frontend_files_are_served(client):
+    page = client.get("/")
+    styles = client.get("/styles.css")
+    script = client.get("/scripts.js")
+
+    assert page.status_code == 200
+    assert page.mimetype == "text/html"
+    assert b'id="prediction-form"' in page.data
+    assert styles.status_code == 200
+    assert styles.mimetype == "text/css"
+    assert script.status_code == 200
+    assert b"API_BASE_URL" in script.data
+
+
 def test_exported_model_predicts_without_probabilities():
     app = create_app(
         model_path=ROOT / "backend/artifacts/model.pkl",
