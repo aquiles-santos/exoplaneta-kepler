@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Classificador de exoplanetas do Kepler</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <a class="skip" href="#prediction-form">Ir para o formulário</a>
+    <header class="banner">
+      <div class="banner-inner">
+        <p class="eyebrow">Kepler Objects of Interest</p>
+        <h1>Classificador de exoplanetas do Kepler</h1>
+        <p id="transit-method">
+          Um planeta em trânsito passa na frente da estrela e reduz o brilho de
+          forma periódica. A triagem usa estas onze medidas e sugere planeta
+          confirmado ou falso positivo. O resultado ajuda a ler o caso. A
+          classificação oficial do objeto continua no arquivo da NASA.
+        </p>
+      </div>
+    </header>
+    <main class="page">
+      <noscript>
+        <p class="banner-note">Ative o JavaScript para classificar o sinal e ver o histórico.</p>
+      </noscript>
+      <section class="panel" aria-labelledby="examples-heading">
+        <h2 id="examples-heading">Exemplos da tabela</h2>
+        <p class="note">
+          Valores congelados do acesso de 09/12/2026. O nome identifica o
+          exemplo e não entra na triagem.
+        </p>
+        <div class="examples">
+          <button type="button" class="example-button" data-example="kepler-227-b">
+            <span class="example-name">Kepler-227 b</span>
+            <span class="example-role">K00752.01 na tabela</span>
+          </button>
+          <button type="button" class="example-button" data-example="k00754">
+            <span class="example-name">K00754.01</span>
+            <span class="example-role">Falso positivo na tabela</span>
+          </button>
+          <button type="button" class="example-button" data-example="k00753">
+            <span class="example-name">K00753.01</span>
+            <span class="example-role">Candidato sem rótulo final</span>
+          </button>
+        </div>
+        <p id="example-caption" class="caption" hidden></p>
+      </section>
+      <section class="panel" aria-labelledby="form-heading">
+        <h2 id="form-heading">Medidas do sinal</h2>
+        <form id="prediction-form" autocomplete="off" novalidate>
+          <div class="fields">
+            <div class="field">
+              <label for="koi_period">Período orbital <span class="unit">dias</span></label>
+              <input id="koi_period" name="koi_period" type="number" inputmode="decimal" required min="0.241842544" max="1071.232624" step="any" data-label="Período orbital" data-unit="dias" aria-describedby="koi_period-help koi_period-error">
+              <p id="koi_period-help" class="help">Tempo entre dois trânsitos. Mínimo 0,241842544 e máximo 1071,232624.</p>
+              <p id="koi_period-error" class="field-error"></p>
+            </div>
+            <div class="field">
+              <label for="koi_duration">Duração do trânsito <span class="unit">horas</span></label>
+              <input id="koi_duration" name="koi_duration" type="number" inputmode="decimal" required min="0.1046" max="138.54" step="any" data-label="Duração do trânsito" data-unit="horas" aria-describedby="koi_duration-help koi_duration-error">
+              <p id="koi_duration-help" class="help">Quanto tempo o brilho da estrela fica reduzido. Mínimo 0,1046 e máximo 138,54.</p>
+              <p id="koi_duration-error" class="field-error"></p>
+            </div>
+            <div class="field">
+              <label for="koi_depth">Profundidade do trânsito <span class="unit">ppm</span></label>
+              <input id="koi_depth" name="koi_depth" type="number" inputmode="decimal" required min="0.8" max="921671" step="any" data-label="Profundidade do trânsito" data-unit="ppm" aria-describedby="koi_depth-help koi_depth-error">
+              <p id="koi_depth-help" class="help">Quanto o brilho cai, em partes por milhão. Mínimo 0,8 e máximo 921671.</p>
+              <p id="koi_depth-error" class="field-error"></p>
+            </div>
+            <div class="field">
+              <label for="koi_prad">Raio do planeta <span class="unit">raios terrestres</span></label>
+              <input id="koi_prad" name="koi_prad" type="number" inputmode="decimal" required min="0.08" max="928.96" step="any" data-label="Raio do planeta" data-unit="raios terrestres" aria-describedby="koi_prad-help koi_prad-error">
+              <p id="koi_prad-help" class="help">Tamanho estimado do objeto que transita. Mínimo 0,08 e máximo 928,96.</p>
+              <p id="koi_prad-error" class="field-error"></p>
+            </div>
+            <div class="field">
+              <label for="koi_teq">Temperatura de equilíbrio <span class="unit">K</span></label>
+              <input id="koi_teq" name="koi_teq" type="number" inputmode="decimal" required min="92" max="4529" step="any" data-label="Temperatura de equilíbrio" data-unit="K" aria-describedby="koi_teq-help koi_teq-error">
+              <p id="koi_teq-help" class="help">Temperatura estimada do objeto. Mínimo 92 e máximo 4529.</p>
+              <p id="koi_teq-error" class="field-error"></p>
+            </div>
+            <div class="field">
+              <label for="koi_insol">Insolação <span class="unit">fluxos terrestres</span></label>
+              <input id="koi_insol" name="koi_insol" type="number" inputmode="decimal" required min="0.02" max="99175.88" step="any" data-label="Insolação" data-unit="fluxos terrestres" aria-describedby="koi_insol-help koi_insol-error">
+              <p id="koi_insol-help" class="help">Energia que o objeto recebe, comparada à Terra. Mínimo 0,02 e máximo 99175,88.</p>
+              <p id="koi_insol-error" class="field-error"></p>
+            </div>
+            <div class="field">
+              <label for="koi_model_snr">Relação sinal-ruído <span class="unit">adimensional</span></label>
+              <input id="koi_model_snr" name="koi_model_snr" type="number" inputmode="decimal" required min="0" max="9054.7" step="any" data-label="Relação sinal-ruído" data-unit="adimensional" aria-describedby="koi_model_snr-help koi_model_snr-error">
+              <p id="koi_model_snr-help" class="help">Quanto o trânsito se destaca do ruído. Mínimo 0 e máximo 9054,7.</p>
+              <p id="koi_model_snr-error" class="field-error"></p>
+            </div>
+            <div class="field">
+              <label for="koi_impact">Parâmetro de impacto <span class="unit">adimensional</span></label>
+              <input id="koi_impact" name="koi_impact" type="number" inputmode="decimal" required min="0" max="1.993" step="any" data-label="Parâmetro de impacto" data-unit="adimensional" aria-describedby="koi_impact-help koi_impact-error">
+              <p id="koi_impact-help" class="help">Quão central é a passagem; zero é pelo centro da estrela. Mínimo 0 e máximo 1,993.</p>
+              <p id="koi_impact-error" class="field-error"></p>
+            </div>
+            <div class="field">
+              <label for="koi_steff">Temperatura da estrela <span class="unit">K</span></label>
+              <input id="koi_steff" name="koi_steff" type="number" inputmode="decimal" required min="2661" max="11357" step="any" data-label="Temperatura da estrela" data-unit="K" aria-describedby="koi_steff-help koi_steff-error">
+              <p id="koi_steff-help" class="help">Temperatura efetiva da estrela. Mínimo 2661 e máximo 11357.</p>
+              <p id="koi_steff-error" class="field-error"></p>
+            </div>
+            <div class="field">
+              <label for="koi_slogg">Gravidade da estrela <span class="unit">log10 (cm/s²)</span></label>
+              <input id="koi_slogg" name="koi_slogg" type="number" inputmode="decimal" required min="0.452" max="5.283" step="any" data-label="Gravidade da estrela" data-unit="log10 (cm/s²)" aria-describedby="koi_slogg-help koi_slogg-error">
+              <p id="koi_slogg-help" class="help">Gravidade na superfície da estrela. Mínimo 0,452 e máximo 5,283.</p>
+              <p id="koi_slogg-error" class="field-error"></p>
+            </div>
+            <div class="field">
+              <label for="koi_srad">Raio da estrela <span class="unit">raios solares</span></label>
+              <input id="koi_srad" name="koi_srad" type="number" inputmode="decimal" required min="0.116" max="98.38" step="any" data-label="Raio da estrela" data-unit="raios solares" aria-describedby="koi_srad-help koi_srad-error">
+              <p id="koi_srad-help" class="help">Tamanho da estrela. Mínimo 0,116 e máximo 98,38.</p>
+              <p id="koi_srad-error" class="field-error"></p>
+            </div>
+          </div>
+          <p id="form-error" class="form-error" aria-live="polite"></p>
+          <div class="actions">
+            <button id="submit-prediction" class="submit" type="submit">Classificar sinal</button>
+          </div>
+        </form>
+      </section>
+      <section id="result" class="panel result" aria-labelledby="result-heading" aria-live="polite" hidden>
+        <h2 id="result-heading">Sugestão da triagem</h2>
+        <p id="result-class" class="result-class"></p>
+        <p id="result-probability"></p>
+        <p id="result-version" class="version"></p>
+        <p id="result-disclaimer" class="disclaimer">A classificação oficial do objeto continua no arquivo da NASA.</p>
+      </section>
+      <section class="panel" aria-labelledby="history-heading">
+        <h2 id="history-heading">Histórico</h2>
+        <p id="history-empty">Ainda não há predições.</p>
+        <div id="history-wrap" class="history-wrap" hidden>
+          <table>
+            <caption class="visually-hidden">Predições gravadas, da mais recente para a mais antiga.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Data (UTC)</th>
+                <th scope="col">Classe</th>
+                <th scope="col">Probabilidade</th>
+                <th scope="col">Medidas</th>
+              </tr>
+            </thead>
+            <tbody id="history-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <p>
+        Tabela cumulativa de Kepler Objects of Interest, acesso em 09/12/2026.
+        <a href="https://doi.org/10.26133/NEA4">DOI 10.26133/NEA4</a>.
+        <a href="/openapi">Documentação da API</a>.
+      </p>
+    </footer>
+    <script src="scripts.js"></script>
+  </body>
+</html>

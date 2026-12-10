@@ -155,7 +155,7 @@ def _register_access_log(app: OpenAPI) -> None:
 
 
 def _register_frontend(app: OpenAPI) -> None:
-    directory = Path("frontend")
+    directory = Path(__file__).resolve().parent.parent / "frontend"
 
     def send_file(filename: str):
         return send_from_directory(str(directory), filename)
