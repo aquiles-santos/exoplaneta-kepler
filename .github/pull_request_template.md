@@ -36,7 +36,7 @@
 - [ ] Nenhum arquivo ignorado pelo `.gitignore` no diff (`git diff --name-only main...HEAD`)
 - [ ] Commits com autoria única, sem trailers de coautoria (`git log --format=%B main..HEAD`)
 - [ ] Documentação afetada atualizada (`MASTER_DOCUMENTATION.md`, `README.md`, `CHANGELOG.md`)
-- [ ] `make check` verde (lint, testes e gate do modelo; obrigatório a partir da T06)
+- [ ] `make check` verde (ruff, PyTest, bandit e pip-audit)
 
 ## Evidências
 
