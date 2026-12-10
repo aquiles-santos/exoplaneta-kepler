@@ -8,6 +8,8 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ### Adicionado
 
+- Busca de hiperparâmetros dos quatro algoritmos, comparação, escolha do modelo e leitura única do conjunto de teste.
+- Pipeline exportado, manifesto com SHA-256, ficha do modelo e golden dataset do holdout.
 - Cópia de 09/12/2026 da tabela cumulativa de Kepler Objects of Interest.
 - Notebook com carga por URL, análise exploratória, holdout estratificado e baseline dos quatro algoritmos.
 - Estrutura de pastas do notebook, dos dados, do back-end e do front-end.
