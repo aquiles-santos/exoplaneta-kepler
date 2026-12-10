@@ -1,0 +1,23 @@
+{
+  "sha256": "09a9202aba5dc991fd0e585a4b3de67cc2d16a947751d8f3f008323d558387c4",
+  "sklearn_version": "1.6.1",
+  "feature_names": [
+    "koi_period",
+    "koi_duration",
+    "koi_depth",
+    "koi_prad",
+    "koi_teq",
+    "koi_insol",
+    "koi_model_snr",
+    "koi_impact",
+    "koi_steff",
+    "koi_slogg",
+    "koi_srad"
+  ],
+  "class_labels": [
+    "CONFIRMED",
+    "FALSE POSITIVE"
+  ],
+  "cv_f1_macro": 0.887711,
+  "cv_f1_confirmed": 0.866901
+}
