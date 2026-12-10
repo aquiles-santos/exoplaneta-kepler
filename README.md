@@ -9,7 +9,7 @@ O produto classifica um sinal de trânsito do Kepler como planeta confirmado ou 
 | Entregável | Status |
 | --- | --- |
 | Notebook Colab | Relatório em [`notebook/kepler-exoplanet.ipynb`](notebook/kepler-exoplanet.ipynb), da carga à exportação do modelo |
-| Aplicação full stack | Não iniciada |
+| Aplicação full stack | API local em execução. A tela ainda não foi publicada |
 | Teste automatizado do modelo (PyTest) | Não iniciado |
 | Vídeo de apresentação | Não iniciado |
 
@@ -26,6 +26,29 @@ make check
 
 `make check` roda o ruff, o PyTest, o bandit e o pip-audit. O workflow de CI executa a mesma sequência.
 
+## API
+
+Na raiz do repositório, com o ambiente acima ativo:
+
+```bash
+python -m backend.app
+```
+
+O processo escuta em `http://127.0.0.1:5000`. A documentação interativa fica em `http://127.0.0.1:5000/openapi`. `POST /predict` classifica as onze medidas. `GET /predictions` lista o histórico da mais recente para a mais antiga. `GET /health` informa se o modelo carregou.
+
+Se o SHA-256 do arquivo não for o do manifesto, ou se a versão instalada do scikit-learn não for a 1.6.1, o processo encerra sem atender requisição.
+
+| Variável | Padrão |
+| --- | --- |
+| `HOST` | `127.0.0.1` |
+| `PORT` | `5000` |
+| `MODEL_PATH` | `backend/artifacts/model.pkl` |
+| `MODEL_MANIFEST_PATH` | `backend/artifacts/model.manifest.json` |
+| `DATABASE_URL` | `sqlite:///backend/predictions.db` |
+| `CORS_ORIGINS` | `http://127.0.0.1:5000` |
+
+O arquivo do histórico fica de fora do git. A tela que consome a API ainda não faz parte desta entrega.
+
 ## Notebook
 
 O relatório do modelo está em [`notebook/kepler-exoplanet.ipynb`](notebook/kepler-exoplanet.ipynb). Ele lê a cópia de 09/12/2026 da tabela cumulativa de Kepler Objects of Interest, DOI [10.26133/NEA4](https://doi.org/10.26133/NEA4), pelo arquivo [`data/koi-cumulative-2026-12-09.csv`](data/koi-cumulative-2026-12-09.csv). A célula de carga usa a URL pública dessa cópia. O notebook não consulta o arquivo ao vivo.
@@ -37,7 +60,7 @@ A busca de hiperparâmetros, a escolha do modelo e a leitura do teste estão no 
 - [`backend/artifacts/model_card.md`](backend/artifacts/model_card.md), a ficha do modelo
 - [`data/golden/kepler-exoplanet-golden.csv`](data/golden/kepler-exoplanet-golden.csv), o holdout usado na leitura única
 
-A aplicação ainda não carrega esses arquivos.
+O back-end carrega esse par na subida, depois de conferir o SHA-256.
 
 ## Documentação
 
