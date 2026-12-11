@@ -58,7 +58,7 @@ def create_app(
         "backend.app",
         info=Info(
             title="Classificador de exoplanetas do Kepler",
-            version="0.1.0",
+            version="1.0.0",
             description=(
                 "Classifica um sinal de trânsito como planeta confirmado ou "
                 "falso positivo."

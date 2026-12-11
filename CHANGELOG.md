@@ -6,8 +6,12 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-11
+
 ### Adicionado
 
+- Instruções de execução no README: clone, formulário, notebook no Colab e a linha JSON de cada requisição.
+- A documentação da API informa a versão 1.0.0.
 - Formulário de triagem com onze medidas, três exemplos da tabela de 09/12/2026, classe sugerida e histórico. A classe aparece mesmo quando o modelo não informa probabilidade.
 - Gate PyTest do modelo no golden dataset. O F1 macro mínimo é 0,884 e o F1 da classe confirmada mínimo é 0,863. A falha entra no `make check` e no workflow.
 - API Flask com carga verificada do modelo, predição, histórico em SQLite, erros padronizados e log por requisição.
@@ -20,3 +24,6 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 - Workflow de integração contínua com a mesma sequência do `make check`.
 - Template de pull request com rastreabilidade e Definition of Done.
 - Changelog no formato Keep a Changelog.
+
+[Unreleased]: https://github.com/aquiles-santos/exoplaneta-kepler/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/aquiles-santos/exoplaneta-kepler/releases/tag/v1.0.0

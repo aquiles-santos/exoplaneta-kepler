@@ -220,6 +220,7 @@ def test_openapi_lists_the_three_routes(client):
 
     assert response.status_code == 200
     spec = response.get_json()
+    assert spec["info"]["version"] == "1.0.0"
     assert set(spec["paths"]) >= {"/predict", "/predictions", "/health"}
     predict = spec["paths"]["/predict"]["post"]
     schema_ref = predict["requestBody"]["content"]["application/json"]["schema"]["$ref"]
