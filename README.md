@@ -63,6 +63,10 @@ A busca de hiperparâmetros, a escolha do modelo e a leitura do teste estão no 
 
 O back-end carrega esse par na subida, depois de conferir o SHA-256.
 
+## Vídeo
+
+A demonstração de 2:52 mostra o formulário, a chamada ao back-end, o resultado e o gate: [YouTube](https://www.youtube.com/watch?v=lmXs8sDtXW8).
+
 ## Estado
 
 | Entregável | Status |
@@ -70,7 +74,7 @@ O back-end carrega esse par na subida, depois de conferir o SHA-256.
 | Notebook Colab | Relatório em [`notebook/kepler-exoplanet.ipynb`](notebook/kepler-exoplanet.ipynb), da carga à exportação do modelo |
 | Aplicação full stack | Formulário e API locais. A tela abre em `http://127.0.0.1:5000` |
 | Teste automatizado do modelo (PyTest) | Gate em [`backend/tests/model`](backend/tests/model), executado pelo `make check` |
-| Vídeo de apresentação | Não iniciado |
+| Vídeo de apresentação | [YouTube](https://www.youtube.com/watch?v=lmXs8sDtXW8), 2:52 |
 
 ## Documentação
 

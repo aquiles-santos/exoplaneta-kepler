@@ -6,6 +6,10 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ## [Unreleased]
 
+### Adicionado
+
+- Link do vídeo de apresentação no README.
+
 ## [1.0.0] - 2026-12-11
 
 ### Adicionado
